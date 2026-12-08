@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xing Fei Galery — Fantasy & Anime Digital Artist Portfolio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cinzel (Fantasy Display) & Plus Jakarta Sans (Clean Modern UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            fantasy: ['Cinzel', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            twilight: '#0c0718',
+            amethyst: '#170e2e',
+            arcane: '#7c3aed',
+            mystic: '#a855f7',
+            lavender: '#f3e8ff',
+            celestial: '#f59e0b',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0c0718;
+      color: #f3e8ff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Fantasy Glassmorphism & Ornate Borders */
+    .fantasy-card {
+      background: linear-gradient(145deg, rgba(23, 14, 46, 0.85), rgba(15, 9, 32, 0.92));
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      box-shadow: 0 10px 35px -5px rgba(0, 0, 0, 0.6), inset 0 1px 0 0 rgba(245, 158, 11, 0.15);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .fantasy-card:hover {
+      border-color: rgba(245, 158, 11, 0.45);
+      box-shadow: 0 14px 40px -5px rgba(124, 58, 237, 0.3), inset 0 1px 0 0 rgba(245, 158, 11, 0.3);
+    }
+
+    .gold-trim {
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.15);
+    }
+
+    .arcane-glow {
+      box-shadow: 0 0 25px rgba(168, 85, 247, 0.45);
+    }
+
+    /* Animated Floating Starlight & Arcane Dust */
+    @keyframes floatDust {
+      0%, 100% {
+        transform: translateY(0px) translateX(0px) scale(1);
+        opacity: 0.25;
+      }
+      50% {
+        transform: translateY(-28px) translateX(14px) scale(1.25);
+        opacity: 0.75;
+      }
+    }
+
+    .star-particle {
+      position: fixed;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatDust var(--dur, 8s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0c0718;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3b1e70;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7c3aed;
+    }
+  </style>
+</head>
+<body class="min-h-screen relative selection:bg-purple-600 selection:text-white">
+
+  <!-- Ambient Floating Fantasy Dust Container -->
+  <div id="starfield" aria-hidden="true"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-[#0c0718]/85 backdrop-blur-xl border-b border-purple-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Brand Emblem -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-600 via-violet-700 to-amber-500 p-[1.5px] shadow-lg shadow-purple-700/30 group-hover:scale-105 transition-transform">
+            <div class="w-full h-full bg-[#120a24] rounded-[10px] flex items-center justify-center">
+              <svg class="w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
+              </svg>
+            </div>
+          </div>
+          <div>
+            <span class="font-fantasy text-lg sm:text-xl font-bold tracking-wider bg-gradient-to-r from-purple-200 via-amber-200 to-purple-300 bg-clip-text text-transparent">XING FEI GALERY</span>
+            <span class="hidden sm:block text-[10px] uppercase tracking-[0.22em] text-purple-300/70">Arcane Art Realm</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-purple-200/80">
+          <a href="#home" class="hover:text-amber-300 transition-colors">Home</a>
+          <a href="#about" class="hover:text-amber-300 transition-colors">About Me</a>
+          <a href="#portfolio" class="hover:text-amber-300 transition-colors">Portfolio</a>
+          <a href="#services" class="hover:text-amber-300 transition-colors">Services</a>
+          <a href="#orders" class="hover:text-amber-300 transition-colors flex items-center gap-1.5">
+            My Orders
+            <span id="nav-active-orders-badge" class="hidden px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-purple-600 text-white">0</span>
+          </a>
+          <a href="#contact" class="hover:text-amber-300 transition-colors">Contact</a>
+        </nav>
+
+        <!-- Gallery Owner Mode Toggle & Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <button
+            id="studio-mode-btn"
+            onclick="toggleStudioMode()"
+            title="Switch between Client View and Xing Fei Galery Management Tools"
+            class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all duration-300 bg-purple-950/70 border-purple-500/40 text-purple-200 hover:border-amber-400/70 hover:text-amber-200"
+          >
+            <span id="studio-indicator-dot" class="w-2.5 h-2.5 rounded-full bg-purple-400"></span>
+            <span id="studio-mode-label">Galery Owner: OFF</span>
+          </button>
+
+          <button
+            id="mobile-menu-btn"
+            onclick="toggleMobileMenu()"
+            class="lg:hidden p-2 rounded-xl bg-purple-950/60 border border-purple-500/30 text-purple-200 hover:text-amber-300"
+            aria-label="Open Navigation Menu"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-purple-500/20 bg-[#110924]/95 backdrop-blur-xl px-4 py-4 space-y-2">
+      <a href="#home" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-purple-200 hover:bg-purple-800/30">Home</a>
+      <a href="#about" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-purple-200 hover:bg-purple-800/30">About Me</a>
+      <a href="#portfolio" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-purple-200 hover:bg-purple-800/30">Portfolio</a>
+      <a href="#services" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-purple-200 hover:bg-purple-800/30">Services</a>
+      <a href="#orders" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-purple-200 hover:bg-purple-800/30">My Orders</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-purple-200 hover:bg-purple-800/30">Contact</a>
+    </div>
+  </header>
+
+  <!-- Xing Fei Galery Management Mode Banner Notice -->
+  <div id="studio-banner" class="hidden bg-gradient-to-r from-amber-500/20 via-purple-700/30 to-amber-500/20 border-b border-amber-400/40 py-2 px-4 text-center text-xs sm:text-sm text-amber-200 relative z-30">
+    <span class="font-semibold">Xing Fei Galery Owner Mode Active:</span> You can now update your Banner &amp; Profile Picture, edit About Me, upload PNG/JPG/Video works, manage up to 100 Services (with 10 sample photos each), and confirm/complete client orders.
+  </div>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 space-y-20">
+
+    <!-- ===================================================================== -->
+    <!-- 1. HOME HEADER (BANNER + OVERLAPPING PROFILE PICTURE AT TOP OF HOME) -->
+    <!-- ===================================================================== -->
+    <section id="home" class="pt-6">
+      <div class="fantasy-card rounded-3xl overflow-hidden relative">
+        <!-- Wide Atmospheric Fantasy Banner -->
+        <div class="relative h-56 sm:h-72 md:h-80 lg:h-96 w-full overflow-hidden bg-gradient-to-r from-[#1e0b3b] via-[#3a166e] to-[#190933]">
+          <img
+            id="hero-banner-img"
+            src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1600&q=80"
+            onerror="this.src='https://placehold.co/1600x500/240e47/e9d5ff?text=Xing+Fei+Fantasy+Art+Realm'"
+            alt="Xing Fei Fantasy Banner"
+            class="w-full h-full object-cover object-center opacity-85 transition-transform duration-700 hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#120926] via-[#120926]/35 to-transparent"></div>
+
+          <!-- Artist Studio Edit Banner Button -->
+          <button
+            onclick="openProfileMediaModal('banner')"
+            class="studio-only hidden absolute top-4 right-4 px-4 py-2 rounded-xl bg-black/70 hover:bg-purple-800 border border-amber-400/60 text-amber-200 text-xs sm:text-sm font-semibold flex items-center gap-2 backdrop-blur-md transition-all"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+            Change Banner
+          </button>
+        </div>
+
+        <!-- Overlapping Profile Picture & Artist Info -->
+        <div class="px-6 sm:px-10 pb-8 pt-0 relative">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 -mt-16 sm:-mt-20">
+            <!-- Avatar + Identity -->
+            <div class="flex flex-col sm:flex-row sm:items-end gap-5">
+              <div class="relative w-32 h-32 sm:w-36 sm:h-36 rounded-full p-1 bg-gradient-to-tr from-amber-400 via-purple-500 to-fuchsia-500 arcane-glow shrink-0">
+                <img
+                  id="hero-avatar-img"
+                  src="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=600&q=80"
+                  onerror="this.src='https://placehold.co/400x400/3b176e/f3e8ff?text=Xing+Fei'"
+                  alt="Xing Fei Profile Picture"
+                  class="w-full h-full object-cover rounded-full border-4 border-[#120926]"
+                />
+                <!-- Change Avatar Button in Studio Mode -->
+                <button
+                  onclick="openProfileMediaModal('avatar')"
+                  title="Change Profile Picture"
+                  class="studio-only hidden absolute bottom-1 right-1 p-2 rounded-full bg-purple-700 hover:bg-amber-500 text-white hover:text-black border border-amber-300 shadow-lg transition-colors"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                </button>
+              </div>
+
+              <div class="pb-1">
+              <div class="flex flex-wrap items-center gap-3">
+                <h1 id="artist-display-name" class="font-fantasy text-3xl sm:text-4xl font-bold text-white tracking-wide">Xing Fei Galery</h1>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  Commissions: OPEN
+                </span>
+              </div>
+              <p id="artist-tagline" class="text-purple-200/90 text-sm sm:text-base mt-1.5 font-medium">
+                Xing Fei Galery • Fantasy &amp; Anime Digital Illustrator • Custom Emotes • Video Art
+              </p>
+              <div class="flex flex-wrap items-center gap-4 mt-2.5 text-xs text-purple-300/75">
+                  <span class="flex items-center gap-1">
+                    <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" /></svg>
+                    PNG • JPG • Animated Video
+                  </span>
+                  <span class="flex items-center gap-1">
+                    <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    Fiverr &amp; PayPal Accepted
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Primary CTA Buttons -->
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="#services" class="px-5 py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-500 hover:to-amber-500 text-white shadow-lg shadow-purple-700/40 transition-all">
+                Explore Services
+              </a>
+              <a href="#portfolio" class="px-5 py-3 rounded-xl font-semibold text-sm bg-purple-950/80 hover:bg-purple-900 border border-purple-400/30 text-purple-100 transition-all">
+                View Gallery
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. ABOUT ME SECTION                                                   -->
+    <!-- ===================================================================== -->
+    <section id="about" class="scroll-mt-24">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-amber-400 font-semibold">Artist Chronicle</span>
+          <h2 class="font-fantasy text-2xl sm:text-3xl font-bold text-white mt-1">About Me</h2>
+        </div>
+        <button
+          onclick="openEditAboutModal()"
+          class="studio-only hidden px-4 py-2 rounded-xl bg-purple-700/80 hover:bg-purple-600 border border-amber-400/50 text-white text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+          Edit About Me
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Who I Am & Origin -->
+        <div class="fantasy-card rounded-2xl p-6 sm:p-8 lg:col-span-2 flex flex-col justify-between space-y-6">
+          <div>
+            <h3 class="font-fantasy text-xl font-semibold text-amber-300 mb-3">Who I Am &amp; My Story</h3>
+            <p id="about-bio-text" class="text-purple-100/90 leading-relaxed text-sm sm:text-base">
+              Greetings, traveler! Welcome to Xing Fei Galery. I am Xing Fei, a dedicated digital artist specializing in ethereal anime illustrations, expressive streaming emotes, and enchanting fantasy character designs. Inspired by starlit realms, celestial magic, and expressive storytelling, I bring original characters and creative visions to life in high-resolution PNG, JPG, and animated video formats.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-purple-500/20">
+            <div class="bg-[#110824]/80 rounded-xl p-4 border border-purple-500/20">
+              <span class="text-xs uppercase tracking-wider text-purple-400 font-semibold">Origin / Base</span>
+              <p id="about-origin-text" class="text-white font-semibold mt-1">Southeast Asia • Working Worldwide</p>
+            </div>
+            <div class="bg-[#110824]/80 rounded-xl p-4 border border-purple-500/20">
+              <span class="text-xs uppercase tracking-wider text-purple-400 font-semibold">Experience &amp; Delivery</span>
+              <p id="about-exp-text" class="text-white font-semibold mt-1">4+ Years Digital Art • 300+ Commissions</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skills & Arcane Tools -->
+        <div class="fantasy-card rounded-2xl p-6 sm:p-8 space-y-6">
+          <div>
+            <h3 class="font-fantasy text-xl font-semibold text-amber-300 mb-3">What I Can Create</h3>
+            <div id="about-skills-list" class="flex flex-wrap gap-2">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-purple-500/20">
+            <h4 class="text-xs uppercase tracking-wider text-purple-400 font-semibold mb-2.5">Enchanted Software &amp; Tools</h4>
+            <p id="about-tools-text" class="text-sm text-purple-200/90 leading-relaxed">
+              Clip Studio Paint EX • Procreate • Adobe Photoshop • Live2D Cubism • After Effects
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. PORTFOLIO GALLERY (PNG, JPG & VIDEO)                               -->
+    <!-- ===================================================================== -->
+    <section id="portfolio" class="scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-amber-400 font-semibold">Arcane Archive</span>
+          <h2 class="font-fantasy text-2xl sm:text-3xl font-bold text-white mt-1">Portfolio Showcase</h2>
+          <p class="text-purple-300/80 text-sm mt-1">Browse high-resolution PNG, JPG illustrations, and animated Video artworks.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Format Filters -->
+          <div class="inline-flex rounded-xl bg-[#150c2b] p-1 border border-purple-500/30">
+            <button onclick="setPortfolioFilter('all')" id="pf-filter-all" class="pf-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-purple-600 text-white transition-all">All Works</button>
+            <button onclick="setPortfolioFilter('image')" id="pf-filter-image" class="pf-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-purple-300 hover:text-white transition-all">PNG &amp; JPG</button>
+            <button onclick="setPortfolioFilter('video')" id="pf-filter-video" class="pf-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-purple-300 hover:text-white transition-all">Video Art</button>
+          </div>
+
+          <!-- Add Portfolio Item (Studio Mode) -->
+          <button
+            onclick="openAddPortfolioModal()"
+            class="studio-only hidden px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-lg transition-all"
+          >
+            <span>+ Add Artwork / Video</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Portfolio Grid -->
+      <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. SERVICES SECTION (UP TO 100 SERVICES & MAX 10 SAMPLES PER SERVICE) -->
+    <!-- ===================================================================== -->
+    <section id="services" class="scroll-mt-24">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+        <div>
+          <div class="flex items-center gap-3">
+            <span class="text-xs uppercase tracking-[0.25em] text-amber-400 font-semibold">Commission Grimoire</span>
+            <span id="services-capacity-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-purple-900/80 border border-purple-400/30 text-purple-200">
+              4 / 100 Services
+            </span>
+          </div>
+          <h2 class="font-fantasy text-2xl sm:text-3xl font-bold text-white mt-1">Commission Services</h2>
+          <p class="text-purple-300/80 text-sm mt-1">Select any service to inspect up to 10 sample artworks and order directly via Fiverr or PayPal.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Search Services -->
+          <div class="relative">
+            <input
+              type="text"
+              id="service-search-input"
+              oninput="renderServices()"
+              placeholder="Search services..."
+              class="w-56 sm:w-64 pl-9 pr-4 py-2 rounded-xl bg-[#150c2b] border border-purple-500/30 text-sm text-white placeholder-purple-400/60 focus:outline-none focus:border-amber-400"
+            />
+            <svg class="w-4 h-4 text-purple-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+          </div>
+
+          <!-- Add New Service Button (Studio Mode) -->
+          <button
+            onclick="openServiceEditorModal()"
+            class="studio-only hidden px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-amber-500 hover:opacity-95 text-white text-xs sm:text-sm font-bold shadow-lg transition-all"
+          >
+            + Add New Service
+          </button>
+        </div>
+      </div>
+
+      <!-- Services Grid -->
+      <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. MY ORDERS SECTION (ONGOING TRACKING & COMPLETE ORDER WORKFLOW)     -->
+    <!-- ===================================================================== -->
+    <section id="orders" class="scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-amber-400 font-semibold">Commission Quest Log</span>
+          <h2 class="font-fantasy text-2xl sm:text-3xl font-bold text-white mt-1">My Orders</h2>
+          <p class="text-purple-300/80 text-sm mt-1">Track ongoing commissions confirmed by Xing Fei and view completed artworks.</p>
+        </div>
+
+        <!-- Filter Orders -->
+        <div class="flex flex-wrap items-center gap-2">
+          <input
+            type="text"
+            id="order-search-input"
+            oninput="renderOrders()"
+            placeholder="Filter by client or ID..."
+            class="w-48 sm:w-56 px-3.5 py-1.5 rounded-xl bg-[#150c2b] border border-purple-500/30 text-xs sm:text-sm text-white placeholder-purple-400/60 focus:outline-none focus:border-amber-400"
+          />
+          <div class="inline-flex rounded-xl bg-[#150c2b] p-1 border border-purple-500/30 text-xs">
+            <button onclick="setOrderFilter('all')" id="ord-filter-all" class="ord-filter-btn px-3 py-1 rounded-lg font-semibold bg-purple-600 text-white">All</button>
+            <button onclick="setOrderFilter('pending')" id="ord-filter-pending" class="ord-filter-btn px-3 py-1 rounded-lg font-semibold text-purple-300 hover:text-white">Pending</button>
+            <button onclick="setOrderFilter('in_progress')" id="ord-filter-in_progress" class="ord-filter-btn px-3 py-1 rounded-lg font-semibold text-purple-300 hover:text-white">In Progress</button>
+            <button onclick="setOrderFilter('completed')" id="ord-filter-completed" class="ord-filter-btn px-3 py-1 rounded-lg font-semibold text-purple-300 hover:text-white">Completed</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Orders List -->
+      <div id="orders-list" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. CONTACT PERSON SECTION (X, INSTAGRAM, THREADS, FB, EMAIL, WHATSAPP)-->
+    <!-- ===================================================================== -->
+    <section id="contact" class="scroll-mt-24">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-amber-400 font-semibold">Summon The Artist</span>
+          <h2 class="font-fantasy text-2xl sm:text-3xl font-bold text-white mt-1">Contact Person</h2>
+          <p class="text-purple-300/80 text-sm mt-1">Connect directly with Xing Fei across social realms or send an inquiry.</p>
+        </div>
+
+        <button
+          onclick="openEditContactsModal()"
+          class="studio-only hidden px-4 py-2 rounded-xl bg-purple-700/80 hover:bg-purple-600 border border-amber-400/50 text-white text-xs sm:text-sm font-semibold transition-all"
+        >
+          Edit Social Links
+        </button>
+      </div>
+
+      <div id="contact-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Rendered by JS for X, Instagram, Threads, Facebook, Email, WhatsApp -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 border-t border-purple-500/20 bg-[#090412] py-8 px-4 text-center text-xs text-purple-300/60">
+    <p class="font-fantasy text-sm text-purple-200 tracking-wider mb-1">XING FEI GALERY</p>
+    <p>&copy; 2026 Xing Fei Galery. All artworks &amp; fantasy creations reserved.</p>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 1: SERVICE DETAIL & ORDER NOW (FIVERR / PAYPAL "Maarif Ardi Waoto") -->
+  <!-- ======================================================================= -->
+  <div id="service-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4 overflow-y-auto">
+    <div class="fantasy-card rounded-3xl max-w-4xl w-full overflow-hidden my-8 border border-amber-400/40">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between px-6 py-4 border-b border-purple-500/25 bg-[#120926]">
+        <div>
+          <span id="sd-category-badge" class="text-[11px] uppercase tracking-widest text-amber-400 font-bold">Commission Service</span>
+          <h3 id="sd-title" class="font-fantasy text-xl sm:text-2xl font-bold text-white">Service Title</h3>
+        </div>
+        <button onclick="closeModal('service-detail-modal')" class="p-2 rounded-xl bg-purple-900/50 hover:bg-purple-800 text-purple-200">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-6 max-h-[82vh] overflow-y-auto">
+        <!-- Left: Sample Gallery (Up to 10 Sample Photos) -->
+        <div class="space-y-3">
+          <div class="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-[#0c061a] border border-purple-500/30">
+            <img id="sd-main-sample" src="" alt="Service Sample" class="w-full h-full object-cover" />
+            <span id="sd-sample-counter" class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-black/75 text-xs font-semibold text-amber-300 border border-amber-400/30">
+              Sample 1 / 1
+            </span>
+          </div>
+          <!-- Thumbnails Row -->
+          <div id="sd-thumbnails" class="grid grid-cols-5 gap-2">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Right: Details & Order Now Flow -->
+        <div class="flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between bg-[#110824] p-4 rounded-2xl border border-purple-500/25">
+              <div>
+                <span class="text-xs text-purple-300 block">Starting Price</span>
+                <span id="sd-price" class="text-2xl font-bold text-amber-400">$45</span>
+              </div>
+              <div class="text-right">
+                <span class="text-xs text-purple-300 block">Estimated Delivery</span>
+                <span id="sd-turnaround" class="text-sm font-semibold text-white">5–7 Days</span>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="text-xs uppercase tracking-wider text-purple-400 font-semibold mb-1.5">Service Details</h4>
+              <p id="sd-description" class="text-sm text-purple-100/90 leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- STEP 1: ORDER NOW BUTTON -->
+          <div id="sd-order-cta-box" class="pt-3 border-t border-purple-500/20">
+            <button
+              onclick="revealOrderChoices()"
+              class="w-full py-3.5 px-6 rounded-2xl font-bold text-base bg-gradient-to-r from-purple-600 via-fuchsia-600 to-amber-500 hover:brightness-110 text-white shadow-xl shadow-purple-700/40 transition-all flex items-center justify-center gap-2"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
+              Order Now
+            </button>
+          </div>
+
+          <!-- STEP 2: DUAL CHOICE (FIVERR OR PAYPAL) -->
+          <div id="sd-payment-choices" class="hidden space-y-4 pt-3 border-t border-amber-400/30">
+            <p class="text-xs uppercase tracking-wider text-amber-300 font-bold text-center">Choose Your Preferred Order Method</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Fiverr Option -->
+              <a
+                id="sd-fiverr-link"
+                href="https://www.fiverr.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex flex-col items-center justify-center p-4 rounded-2xl bg-emerald-950/60 hover:bg-emerald-900/80 border border-emerald-400/40 text-center transition-all group"
+              >
+                <span class="text-base font-bold text-emerald-300 group-hover:scale-105 transition-transform">Order via Fiverr</span>
+                <span class="text-[11px] text-emerald-200/75 mt-1">Direct Fiverr Gig Checkout &rarr;</span>
+              </a>
+
+              <!-- PayPal Option -->
+              <button
+                type="button"
+                onclick="showPayPalPanel()"
+                class="flex flex-col items-center justify-center p-4 rounded-2xl bg-sky-950/60 hover:bg-sky-900/80 border border-sky-400/40 text-center transition-all group"
+              >
+                <span class="text-base font-bold text-sky-300 group-hover:scale-105 transition-transform">Order via PayPal</span>
+                <span class="text-[11px] text-sky-200/75 mt-1">Direct PayPal Transfer</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 3: PAYPAL ACCOUNT DISPLAY ("Maarif Ardi Waoto") & ORDER SUBMISSION -->
+          <div id="sd-paypal-panel" class="hidden space-y-4 bg-[#110824] p-4 rounded-2xl border border-sky-400/40">
+            <div class="flex items-center justify-between gap-2 bg-sky-950/70 p-3 rounded-xl border border-sky-400/30">
+              <div>
+                <span class="text-[11px] uppercase tracking-wider text-sky-300 block font-semibold">Official PayPal Account Name</span>
+                <span id="paypal-account-name" class="text-base sm:text-lg font-bold text-white tracking-wide">Maarif Ardi Waoto</span>
+              </div>
+              <button
+                type="button"
+                onclick="copyText('Maarif Ardi Waoto', 'PayPal account name copied!')"
+                class="px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold shrink-0 transition-colors"
+              >
+                Copy Name
+              </button>
+            </div>
+
+            <form onsubmit="submitPayPalOrder(event)" class="space-y-3">
+              <div>
+                <label class="block text-xs font-semibold text-purple-200 mb-1">Your Name / Username *</label>
+                <input type="text" id="order-client-name" required placeholder="e.g., Aria Moonlight" class="w-full px-3.5 py-2 rounded-xl bg-[#1a0f36] border border-purple-500/30 text-sm text-white focus:outline-none focus:border-amber-400" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-purple-200 mb-1">Contact Email or Social Handle *</label>
+                <input type="text" id="order-client-contact" required placeholder="e.g., aria@email.com or @aria_x" class="w-full px-3.5 py-2 rounded-xl bg-[#1a0f36] border border-purple-500/30 text-sm text-white focus:outline-none focus:border-amber-400" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-purple-200 mb-1">Commission Brief &amp; PayPal Reference Note *</label>
+                <textarea id="order-client-notes" rows="2" required placeholder="Describe your character, pose, and PayPal transfer note..." class="w-full px-3.5 py-2 rounded-xl bg-[#1a0f36] border border-purple-500/30 text-sm text-white focus:outline-none focus:border-amber-400"></textarea>
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-purple-600 hover:opacity-95 text-white font-bold text-sm shadow-lg">
+                Confirm &amp; Submit Order Request
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 2: PORTFOLIO LIGHTBOX VIEWER (PNG / JPG / VIDEO)                  -->
+  <!-- ======================================================================= -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-lg p-4">
+    <div class="fantasy-card rounded-3xl max-w-4xl w-full overflow-hidden border border-purple-400/40">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-purple-500/20 bg-[#120926]">
+        <div class="flex items-center gap-3">
+          <span id="lb-format-badge" class="px-2.5 py-0.5 rounded-md text-xs font-bold uppercase bg-purple-700 text-amber-300">PNG</span>
+          <h3 id="lb-title" class="font-fantasy text-lg sm:text-xl font-bold text-white">Artwork Title</h3>
+        </div>
+        <button onclick="closeLightbox()" class="p-2 rounded-xl bg-purple-900/50 hover:bg-purple-800 text-purple-200">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <div class="p-6 flex flex-col items-center bg-[#090414]">
+        <div id="lb-media-container" class="w-full max-h-[65vh] flex items-center justify-center overflow-hidden rounded-2xl">
+          <!-- Image or Video injected dynamically -->
+        </div>
+        <p id="lb-description" class="text-sm text-purple-200/90 mt-4 text-center max-w-2xl"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 3: ARTIST STUDIO — ADD PORTFOLIO ITEM (PNG / JPG / VIDEO)         -->
+  <!-- ======================================================================= -->
+  <div id="add-portfolio-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+    <div class="fantasy-card rounded-3xl max-w-lg w-full p-6 border border-amber-400/40 space-y-5">
+      <div class="flex items-center justify-between border-b border-purple-500/20 pb-3">
+        <h3 class="font-fantasy text-xl font-bold text-white">Upload Portfolio Artwork</h3>
+        <button onclick="closeModal('add-portfolio-modal')" class="text-purple-300 hover:text-white">✕</button>
+      </div>
+      <form onsubmit="savePortfolioItem(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-purple-200 mb-1">Artwork Title *</label>
+          <input type="text" id="pf-input-title" required placeholder="e.g., Astral Mage Portrait" class="w-full px-3.5 py-2 rounded-xl bg-[#150c2b] border border-purple-500/30 text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-purple-200 mb-1">File Format *</label>
+          <select id="pf-input-format" class="w-full px-3.5 py-2 rounded-xl bg-[#150c2b] border border-purple-500/30 text-sm text-white">
+            <option value="PNG">PNG Illustration</option>
+            <option value="JPG">JPG Illustration</option>
+            <option value="VIDEO">Video / Animated Art (MP4/WebM)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-purple-200 mb-1">Upload File (PNG, JPG, or Video)</label>
+          <input type="file" id="pf-input-file" accept="image/png,image/jpeg,video/mp4,video/webm" class="w-full text-xs text-purple-200 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-purple-700 file:text-white hover:file:bg-purple-600" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-purple-200 mb-1">Or Direct Media URL (Optional if file uploaded)</label>
+          <input type="url" id="pf-input-url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl bg-[#150c2b] border border-purple-500/30 text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-purple-200 mb-1">Description</label>
+          <textarea id="pf-input-desc" rows="2" placeholder="Medium, resolution, or story behind the artwork..." class="w-full px-3.5 py-2 rounded-xl bg-[#150c2b] border border-purple-500/30 text-sm text-white"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-purple-600 to-amber-500 text-white font-bold text-sm">
+          Publish to Portfolio
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 4: ARTIST STUDIO — ADD/EDIT SERVICE (MAX 100 SERVICES, 10 SAMPLES)-->
+  <!-- ======================================================================= -->
+  <div id="service-editor-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4 overflow-y-auto">
+    <div class="fantasy-card rounded-3xl max-w-2xl w-full p-6 border border-amber-400/40 my-8 space-y-5">
+      <div class="flex items-center justify-between border-b border-purple-500/20 pb-3">
+        <h3 id="svc-editor-heading" class="font-fantasy text-xl font-bold text-white">Add Commission Service</h3>
+        <button onclick="closeModal('service-editor-modal')" class="text-purple-300 hover:text-white">✕</button>
+      </div>
+
+      <form onsubmit="saveServiceForm(event)" class="space-y-4 max-h-[78vh] overflow-y-auto pr-1">
+        <input type="hidden" id="svc-edit-id" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-purple-200 mb-1">Service Name *</label>
+            <input type="text" id="svc-input-title" required placeholder="e.g., Anime Half-Body Illustration" class="w-full px-3.5 py-2 rounded-xl bg-[#150c2b] border border-purple-500/30 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-purple-200 mb-1">Category *</label>
+            <input type="text" id="svc-input-category" required placeholder="e.g., Anime Illustration, Emotes, Video" class="w-full px-3.5 py-2 rounded-xl bg-[#150c2b] border border-purple-500/30 text-sm text-white" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-purple-200 mb-1">Starting Price (USD) *</label>
+            <input type="text" id="svc-input-price" required placeholder="e.g., $45" class="w-full px-3.5 py-2 rounded-xl bg-[#150c2b] border border-purple-500/30 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-purple-200 mb-1">Turnaround Time *</label>
+            <input type="text" id="svc-input-turnaround" required placeholder="e.g., 5-7 Days" class="w-full px-3.5 py-2 rounded-xl bg-[#150c2b] border border-purple-500/30 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-purple-200 mb-1">Fiverr Gig URL *</label>
+            <input type="url" id="svc-input-fiverr" required value="https://www.fiverr.com/" class="w-full px-3.5 py-2 rounded-xl bg-[#150c2b] border border-purple-500/30 text-sm text-white" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-purple-200 mb-1">Service Description *</label>
+          <textarea id="svc-input-desc" rows="2" required placeholder="Include canvas resolution, file formats (PNG/JPG/MP4), revisions..." class="w-full px-3.5 py-2 rounded-xl bg-[#150c2b] border border-purple-500/30 text-sm text-white"></textarea>
+        </div>
+
+        <!-- Sample Photos Manager (Strictly Max 10 Photos) -->
+        <div class="bg-[#110824] p-4 rounded-2xl border border-purple-500/30 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs uppercase tracking-wider text-amber-300 font-bold">Service Sample Photos</span>
+            <span id="svc-sample-limit-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-800 text-white">0 / 10 Sample Photos</span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="file" id="svc-sample-file-input" accept="image/png,image/jpeg" multiple onchange="handleServiceSampleFileUpload(event)" class="text-xs text-purple-200 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-purple-700 file:text-white" />
+            <div class="flex gap-1.5 flex-1">
+              <input type="url" id="svc-sample-url-input" placeholder="Or paste sample image URL..." class="flex-1 px-3 py-1.5 rounded-lg bg-[#1a0f36] border border-purple-500/30 text-xs text-white" />
+              <button type="button" onclick="addServiceSampleUrl()" class="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 text-xs font-bold shrink-0">+ Add</button>
+            </div>
+          </div>
+
+          <div id="svc-editor-samples-preview" class="grid grid-cols-5 gap-2 pt-1">
+            <!-- Thumbnails rendered dynamically -->
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-purple-600 to-amber-500 text-white font-bold text-sm shadow-lg">
+          Save Commission Service
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 5: EDIT BANNER / PROFILE PICTURE                                  -->
+  <!-- ======================================================================= -->
+  <div id="profile-media-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+    <div class="fantasy-card rounded-3xl max-w-md w-full p-6 border border-amber-400/40 space-y-4">
+      <div class="flex items-center justify-between border-b border-purple-500/20 pb-3">
+        <h3 id="pm-modal-title" class="font-fantasy text-xl font-bold text-white">Update Profile Media</h3>
+        <button onclick="closeModal('profile-media-modal')" class="text-purple-300 hover:text-white">✕</button>
+      </div>
+      <form onsubmit="saveProfileMedia(event)" class="space-y-4">
+        <input type="hidden" id="pm-target-type" />
+        <div>
+          <label class="block text-xs font-semibold text-purple-200 mb-1">Upload Local Image (PNG / JPG)</label>
+          <input type="file" id="pm-file-input" accept="image/png,image/jpeg" class="w-full text-xs text-purple-200 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-purple-700 file:text-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-purple-200 mb-1">Or Enter Image URL</label>
+          <input type="url" id="pm-url-input" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl bg-[#150c2b] border border-purple-500/30 text-sm text-white" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-amber-500 text-white font-bold text-sm">
+          Apply Changes
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 6: EDIT ABOUT ME                                                  -->
+  <!-- ======================================================================= -->
+  <div id="edit-about-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+    <div class="fantasy-card rounded-3xl max-w-lg w-full p-6 border border-amber-400/40 space-y-4">
+      <div class="flex items-center justify-between border-b border-purple-500/20 pb-3">
+        <h3 class="font-fantasy text-xl font-bold text-white">Edit About Me Details</h3>
+        <button onclick="closeModal('edit-about-modal')" class="text-purple-300 hover:text-white">✕</button>
+      </div>
+      <form onsubmit="saveAboutMe(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-purple-200 mb-1">Tagline</label>
+          <input type="text" id="edit-tagline-input" class="w-full px-3.5 py-2 rounded-xl bg-[#150c2b] border border-purple-500/30 text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-purple-200 mb-1">Biography / Who I Am</label>
+          <textarea id="edit-bio-input" rows="3" class="w-full px-3.5 py-2 rounded-xl bg-[#150c2b] border border-purple-500/30 text-sm text-white"></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-purple-200 mb-1">Origin / Where I'm From</label>
+            <input type="text" id="edit-origin-input" class="w-full px-3.5 py-2 rounded-xl bg-[#150c2b] border border-purple-500/30 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-purple-200 mb-1">Experience</label>
+            <input type="text" id="edit-exp-input" class="w-full px-3.5 py-2 rounded-xl bg-[#150c2b] border border-purple-500/30 text-sm text-white" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-purple-200 mb-1">Skills (Comma-separated)</label>
+          <input type="text" id="edit-skills-input" class="w-full px-3.5 py-2 rounded-xl bg-[#150c2b] border border-purple-500/30 text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-purple-200 mb-1">Tools &amp; Software</label>
+          <input type="text" id="edit-tools-input" class="w-full px-3.5 py-2 rounded-xl bg-[#150c2b] border border-purple-500/30 text-sm text-white" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-amber-500 text-white font-bold text-sm">
+          Save Profile Story
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 7: EDIT CONTACT PERSON LINKS                                      -->
+  <!-- ======================================================================= -->
+  <div id="edit-contacts-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+    <div class="fantasy-card rounded-3xl max-w-lg w-full p-6 border border-amber-400/40 space-y-4">
+      <div class="flex items-center justify-between border-b border-purple-500/20 pb-3">
+        <h3 class="font-fantasy text-xl font-bold text-white">Edit Contact Person Links</h3>
+        <button onclick="closeModal('edit-contacts-modal')" class="text-purple-300 hover:text-white">✕</button>
+      </div>
+      <form onsubmit="saveContacts(event)" class="space-y-3 max-h-[75vh] overflow-y-auto pr-1" id="contacts-edit-fields">
+        <!-- Populated dynamically -->
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- APPLICATION LOGIC & OPTIONAL FIREBASE PERSISTENCE                       -->
+  <!-- ======================================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Initialize floating starlight particles
+    const starfield = document.getElementById('starfield');
+    for (let i = 0; i < 28; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'star-particle';
+      const size = Math.random() * 4 + 2;
+      dot.style.width = `${size}px`;
+      dot.style.height = `${size}px`;
+      dot.style.left = `${Math.random() * 100}vw`;
+      dot.style.top = `${Math.random() * 100}vh`;
+      dot.style.background = i % 3 === 0 ? '#f59e0b' : '#c084fc';
+      dot.style.setProperty('--dur', `${6 + Math.random() * 8}s`);
+      dot.style.setProperty('--delay', `${Math.random() * 5}s`);
+      starfield.appendChild(dot);
+    }
+
+    // Default Initial State for Xing Fei Galery
+    const DEFAULT_STATE = {
+      profile: {
+        name: 'Xing Fei Galery',
+        tagline: 'Xing Fei Galery • Fantasy & Anime Digital Illustrator • Custom Emotes • Video Art',
+        bannerUrl: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1600&q=80',
+        avatarUrl: 'https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=600&q=80',
+        bio: 'Greetings, traveler! Welcome to Xing Fei Galery. I am Xing Fei, a dedicated digital artist specializing in ethereal anime illustrations, expressive streaming emotes, and enchanting fantasy character designs. Inspired by starlit realms, celestial magic, and expressive storytelling, I bring original characters and creative visions to life in high-resolution PNG, JPG, and animated video formats.',
+        origin: 'Southeast Asia • Working Worldwide',
+        experience: '4+ Years Digital Art • 300+ Commissions',
+        skills: ['Anime Illustration', 'Custom Emotes', 'Fantasy Character Design', 'Chibi Art', 'Live2D Ready Art', 'Animated Video Loops'],
+        tools: 'Clip Studio Paint EX • Procreate • Adobe Photoshop • Live2D Cubism • After Effects'
+      },
+      portfolio: [
+        {
+          id: 'pf-1',
+          title: 'Celestial Violet Sorceress',
+          format: 'PNG',
+          url: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=80',
+          description: 'Full-color fantasy character illustration rendered in 4K transparent PNG with arcane lighting effects.'
+        },
+        {
+          id: 'pf-2',
+          title: 'Starlight Shrine Maiden',
+          format: 'JPG',
+          url: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80',
+          description: 'Atmospheric twilight fantasy illustration painted with soft glowing violet and gold highlights.'
+        },
+        {
+          id: 'pf-3',
+          title: 'Arcane Nebula Motion Loop',
+          format: 'VIDEO',
+          url: 'https://assets.mixkit.co/videos/preview/mixkit-stars-in-space-1610-large.mp4',
+          poster: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=900&q=80',
+          description: 'Seamless animated fantasy background loop crafted for VTuber stream overlays and music videos.'
+        },
+        {
+          id: 'pf-4',
+          title: 'Mystic Fox Spirit Concept',
+          format: 'PNG',
+          url: 'https://images.unsplash.com/photo-1580477667995-2b94f01c9516?auto=format&fit=crop&w=900&q=80',
+          description: 'Character sheet and expression study for a fantasy anime protagonist.'
+        }
+      ],
+      services: [
+        {
+          id: 'svc-1',
+          title: 'Anime Character Illustration',
+          category: 'Anime Illustration',
+          price: '$55',
+          turnaround: '5–7 Days',
+          fiverrUrl: 'https://www.fiverr.com/',
+          description: 'High-resolution anime character illustration (Bust, Half-Body, or Full-Body) with mystical lighting, custom fantasy outfit details, and transparent PNG + JPG delivery.',
+          samples: [
+            'https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=800&q=80',
+            'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80',
+            'https://images.unsplash.com/photo-1580477667995-2b94f01c9516?auto=format&fit=crop&w=800&q=80'
+          ]
+        },
+        {
+          id: 'svc-2',
+          title: 'Custom Twitch & Discord Emotes Pack',
+          category: 'Emotes',
+          price: '$30',
+          turnaround: '3–4 Days',
+          fiverrUrl: 'https://www.fiverr.com/',
+          description: 'Pack of 3 expressive custom anime/chibi emotes delivered in all required Twitch & Discord PNG sizes (112px, 56px, 28px + 1000px original).',
+          samples: [
+            'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=800&q=80',
+            'https://images.unsplash.com/photo-1560972550-aba3456b5564?auto=format&fit=crop&w=800&q=80'
+          ]
+        },
+        {
+          id: 'svc-3',
+          title: 'Fantasy Character Reference Sheet',
+          category: 'Character Design',
+          price: '$95',
+          turnaround: '7–10 Days',
+          fiverrUrl: 'https://www.fiverr.com/',
+          description: 'Complete front & back view character sheet with color palette, weapon/accessory callouts, and 2 facial expressions.',
+          samples: [
+            'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80',
+            'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=80'
+          ]
+        },
+        {
+          id: 'svc-4',
+          title: 'Animated Illustration & Video Loop',
+          category: 'Video & Motion',
+          price: '$80',
+          turnaround: '6–9 Days',
+          fiverrUrl: 'https://www.fiverr.com/',
+          description: 'Bring your illustration to life with hair/cloth physics, glowing particles, and seamless MP4/WebM video loop for streams or wallpapers.',
+          samples: [
+            'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=800&q=80'
+          ]
+        }
+      ],
+      orders: [
+        {
+          id: 'ORD-8821',
+          serviceTitle: 'Anime Character Illustration',
+          clientName: 'Luna Starweaver',
+          clientContact: '@lunastar_x',
+          paymentMethod: 'PayPal (Maarif Ardi Waoto)',
+          notes: 'Half-body purple elf mage holding a glowing crystal staff.',
+          status: 'in_progress',
+          createdAt: 'Dec 06, 2026'
+        },
+        {
+          id: 'ORD-8824',
+          serviceTitle: 'Custom Twitch & Discord Emotes Pack',
+          clientName: 'Kaelen V.',
+          clientContact: 'kaelen@example.com',
+          paymentMethod: 'PayPal (Maarif Ardi Waoto)',
+          notes: '3 chibi emotes: Hype, Cozy Tea, and Sparkle Laugh.',
+          status: 'pending',
+          createdAt: 'Dec 08, 2026'
+        }
+      ],
+      contacts: [
+        { id: 'x', platform: 'X', handle: '@xingfeigalery', url: 'https://x.com/' },
+        { id: 'instagram', platform: 'Instagram', handle: '@xingfeigalery', url: 'https://instagram.com/' },
+        { id: 'threads', platform: 'Threads', handle: '@xingfeigalery', url: 'https://threads.net/' },
+        { id: 'facebook', platform: 'Facebook', handle: 'Xing Fei Galery', url: 'https://facebook.com/' },
+        { id: 'email', platform: 'Email', handle: 'xingfeigalery@gmail.com', url: 'mailto:xingfeigalery@gmail.com' },
+        { id: 'whatsapp', platform: 'WhatsApp', handle: '+62 812-3456-7890', url: 'https://wa.me/6281234567890' }
+      ]
+    };
+
+    // App State
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let isStudioMode = false;
+    let portfolioFilter = 'all';
+    let orderFilter = 'all';
+    let activeServiceId = null;
+    let editorSamples = [];
+
+    // Firebase Sync Setup (with automatic offline/in-memory resilience)
+    let db = null;
+    let docRef = null;
+
+    async function initCloudSync() {
+      try {
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          const firebaseConfig = JSON.parse(__firebase_config);
+          const appId = typeof __app_id !== 'undefined' ? __app_id : 'xing-fei-portfolio';
+          const app = initializeApp(firebaseConfig);
+          const auth = getAuth(app);
+          db = getFirestore(app);
+
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+
+          docRef = doc(db, 'artifacts', appId, 'public', 'data', 'portfolio_state', 'main');
+          onSnapshot(
+            docRef,
+            (snapshot) => {
+              if (snapshot.exists()) {
+                const data = snapshot.data();
+                if (data && data.payload) {
+                  appState = JSON.parse(data.payload);
+                  renderAll();
+                }
+              } else {
+                persistState();
+              }
+            },
+            (err) => {
+              console.warn('Firestore listener fallback active:', err.message);
+            }
+          );
+        }
+      } catch (err) {
+        console.warn('Running in standalone interactive mode:', err.message);
+      }
+    }
+
+    async function persistState() {
+      renderAll();
+      if (db && docRef) {
+        try {
+          await setDoc(docRef, { payload: JSON.stringify(appState), updatedAt: Date.now() });
+        } catch (e) {
+          console.warn('Sync skipped:', e.message);
+        }
+      }
+    }
+
+    // Toast Feedback Helper
+    window.showToast = function (message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors =
+        type === 'success'
+          ? 'border-emerald-400/60 bg-[#122620]/95 text-emerald-200'
+          : type === 'warning'
+          ? 'border-amber-400/60 bg-[#261d12]/95 text-amber-200'
+          : 'border-purple-400/60 bg-[#1a0f36]/95 text-purple-100';
+
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border backdrop-blur-md shadow-xl text-xs sm:text-sm font-medium transition-all duration-300 ${colors}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    };
+
+    // Clipboard Copy Helper
+    window.copyText = function (text, successMsg = 'Copied to clipboard!') {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, 'success');
+      } catch (err) {
+        showToast('Unable to copy automatically. Please copy manually.', 'warning');
+      }
+      document.body.removeChild(textarea);
+    };
+
+    // Toggle Xing Fei Galery Owner Mode
+    window.toggleStudioMode = function () {
+      isStudioMode = !isStudioMode;
+      const btn = document.getElementById('studio-mode-btn');
+      const dot = document.getElementById('studio-indicator-dot');
+      const label = document.getElementById('studio-mode-label');
+      const banner = document.getElementById('studio-banner');
+
+      if (isStudioMode) {
+        btn.classList.add('border-amber-400', 'bg-amber-500/20', 'text-amber-200');
+        dot.classList.remove('bg-purple-400');
+        dot.classList.add('bg-amber-400', 'animate-ping');
+        label.textContent = 'Galery Owner: ON';
+        banner.classList.remove('hidden');
+        showToast('Xing Fei Galery Owner Mode enabled! Management tools unlocked.', 'success');
+      } else {
+        btn.classList.remove('border-amber-400', 'bg-amber-500/20', 'text-amber-200');
+        dot.classList.add('bg-purple-400');
+        dot.classList.remove('bg-amber-400', 'animate-ping');
+        label.textContent = 'Galery Owner: OFF';
+        banner.classList.add('hidden');
+        showToast('Switched to Visitor / Client View.');
+      }
+
+      document.querySelectorAll('.studio-only').forEach((el) => {
+        if (isStudioMode) el.classList.remove('hidden');
+        else el.classList.add('hidden');
+      });
+
+      renderAll();
+    };
+
+    window.toggleMobileMenu = function () {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    };
+
+    window.closeModal = function (id) {
+      const modal = document.getElementById(id);
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    // =========================================================================
+    // RENDER FUNCTIONS
+    // =========================================================================
+    function renderProfileAndAbout() {
+      const p = appState.profile;
+      document.getElementById('hero-banner-img').src = p.bannerUrl;
+      document.getElementById('hero-avatar-img').src = p.avatarUrl;
+      document.getElementById('artist-display-name').textContent = p.name;
+      document.getElementById('artist-tagline').textContent = p.tagline;
+      document.getElementById('about-bio-text').textContent = p.bio;
+      document.getElementById('about-origin-text').textContent = p.origin;
+      document.getElementById('about-exp-text').textContent = p.experience;
+      document.getElementById('about-tools-text').textContent = p.tools;
+
+      const skillsContainer = document.getElementById('about-skills-list');
+      skillsContainer.innerHTML = p.skills
+        .map(
+          (skill) =>
+            `<span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-900/60 border border-purple-400/30 text-purple-100">${skill}</span>`
+        )
+        .join('');
+    }
+
+    window.setPortfolioFilter = function (filter) {
+      portfolioFilter = filter;
+      document.querySelectorAll('.pf-filter-btn').forEach((btn) => {
+        btn.classList.remove('bg-purple-600', 'text-white');
+        btn.classList.add('text-purple-300');
+      });
+      const activeBtn = document.getElementById(`pf-filter-${filter}`);
+      activeBtn.classList.add('bg-purple-600', 'text-white');
+      activeBtn.classList.remove('text-purple-300');
+      renderPortfolio();
+    };
+
+    function renderPortfolio() {
+      const grid = document.getElementById('portfolio-grid');
+      const filtered = appState.portfolio.filter((item) => {
+        if (portfolioFilter === 'all') return true;
+        if (portfolioFilter === 'image') return item.format === 'PNG' || item.format === 'JPG';
+        if (portfolioFilter === 'video') return item.format === 'VIDEO';
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full fantasy-card rounded-2xl p-10 text-center text-purple-300">No portfolio works found in this category yet.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((item) => {
+          const isVideo = item.format === 'VIDEO';
+          const mediaHtml = isVideo
+            ? `<div class="relative w-full h-64 bg-[#090414] overflow-hidden">
+                 <video src="${item.url}" poster="${item.poster || ''}" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500"></video>
+                 <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                   <div class="w-12 h-12 rounded-full bg-purple-900/80 border border-amber-400/70 flex items-center justify-center text-amber-300 shadow-lg">
+                     <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+                   </div>
+                 </div>
+               </div>`
+            : `<div class="relative w-full h-64 bg-[#090414] overflow-hidden">
+                 <img src="${item.url}" onerror="this.src='https://placehold.co/800x600/240e47/e9d5ff?text=${encodeURIComponent(item.title)}'" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+               </div>`;
+
+          return `
+            <div class="fantasy-card rounded-2xl overflow-hidden group flex flex-col justify-between relative">
+              <div onclick="openLightbox('${item.id}')" class="cursor-pointer">
+                ${mediaHtml}
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider bg-black/75 border border-purple-400/40 text-amber-300 backdrop-blur-md">
+                  ${item.format}
+                </span>
+                <div class="p-4">
+                  <h3 class="font-fantasy text-lg font-bold text-white group-hover:text-amber-300 transition-colors">${item.title}</h3>
+                  <p class="text-xs text-purple-200/75 mt-1 line-clamp-2">${item.description || ''}</p>
+                </div>
+              </div>
+              ${
+                isStudioMode
+                  ? `<div class="px-4 pb-3 pt-1 flex justify-end border-t border-purple-500/15">
+                       <button onclick="deletePortfolioItem('${item.id}')" class="text-xs text-rose-400 hover:text-rose-300 font-semibold">Delete Artwork</button>
+                     </div>`
+                  : ''
+              }
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    window.renderServices = function () {
+      const grid = document.getElementById('services-grid');
+      const search = (document.getElementById('service-search-input')?.value || '').toLowerCase();
+      document.getElementById('services-capacity-badge').textContent = `${appState.services.length} / 100 Services`;
+
+      const filtered = appState.services.filter(
+        (s) => s.title.toLowerCase().includes(search) || s.category.toLowerCase().includes(search)
+      );
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full fantasy-card rounded-2xl p-10 text-center text-purple-300">No commission services match your search.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((svc) => {
+          const cover = svc.samples && svc.samples.length > 0 ? svc.samples[0] : 'https://placehold.co/600x450/240e47/e9d5ff?text=Xing+Fei+Service';
+          const sampleCount = svc.samples ? svc.samples.length : 0;
+
+          return `
+            <div class="fantasy-card rounded-2xl overflow-hidden flex flex-col justify-between group">
+              <div onclick="openServiceDetail('${svc.id}')" class="cursor-pointer">
+                <div class="relative h-48 w-full overflow-hidden bg-[#0c061a]">
+                  <img src="${cover}" onerror="this.src='https://placehold.co/600x450/240e47/e9d5ff?text=Commission+Sample'" alt="${svc.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase bg-black/75 text-purple-200 border border-purple-400/30">
+                    ${svc.category}
+                  </span>
+                  <span class="absolute bottom-3 right-3 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-black/75 text-amber-300 border border-amber-400/30">
+                    ${sampleCount}/10 Samples
+                  </span>
+                </div>
+                <div class="p-5">
+                  <div class="flex items-start justify-between gap-2">
+                    <h3 class="font-fantasy text-base font-bold text-white group-hover:text-amber-300 transition-colors leading-snug">${svc.title}</h3>
+                    <span class="text-base font-extrabold text-amber-400 shrink-0">${svc.price}</span>
+                  </div>
+                  <p class="text-xs text-purple-200/75 mt-2 line-clamp-2">${svc.description}</p>
+                </div>
+              </div>
+
+              <div class="px-5 pb-5 pt-2 space-y-2">
+                <button
+                  onclick="openServiceDetail('${svc.id}')"
+                  class="w-full py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-500 hover:to-amber-500 text-white shadow-md transition-all"
+                >
+                  View Samples &amp; Order
+                </button>
+                ${
+                  isStudioMode
+                    ? `<div class="flex items-center justify-between pt-1 text-xs">
+                         <button onclick="openServiceEditorModal('${svc.id}')" class="text-amber-300 hover:underline font-semibold">Edit Service</button>
+                         <button onclick="deleteService('${svc.id}')" class="text-rose-400 hover:underline font-semibold">Delete</button>
+                       </div>`
+                    : ''
+                }
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    };
+
+    window.setOrderFilter = function (filter) {
+      orderFilter = filter;
+      document.querySelectorAll('.ord-filter-btn').forEach((btn) => {
+        btn.classList.remove('bg-purple-600', 'text-white');
+        btn.classList.add('text-purple-300');
+      });
+      const active = document.getElementById(`ord-filter-${filter}`);
+      active.classList.add('bg-purple-600', 'text-white');
+      active.classList.remove('text-purple-300');
+      renderOrders();
+    };
+
+    window.renderOrders = function () {
+      const list = document.getElementById('orders-list');
+      const query = (document.getElementById('order-search-input')?.value || '').toLowerCase();
+
+      const activeCount = appState.orders.filter((o) => o.status === 'in_progress').length;
+      const navBadge = document.getElementById('nav-active-orders-badge');
+      if (activeCount > 0) {
+        navBadge.textContent = activeCount;
+        navBadge.classList.remove('hidden');
+      } else {
+        navBadge.classList.add('hidden');
+      }
+
+      const filtered = appState.orders.filter((ord) => {
+        const matchesTab = orderFilter === 'all' || ord.status === orderFilter;
+        const matchesText =
+          ord.clientName.toLowerCase().includes(query) ||
+          ord.id.toLowerCase().includes(query) ||
+          ord.serviceTitle.toLowerCase().includes(query);
+        return matchesTab && matchesText;
+      });
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="col-span-full fantasy-card rounded-2xl p-10 text-center text-purple-300">No orders found matching this filter.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered
+        .map((ord) => {
+          let statusBadge = '';
+          if (ord.status === 'pending') {
+            statusBadge = `<span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40">Pending Confirmation</span>`;
+          } else if (ord.status === 'in_progress') {
+            statusBadge = `<span class="px-3 py-1 rounded-full text-xs font-bold bg-purple-500/25 text-purple-200 border border-purple-400/50 arcane-glow">In Progress • Active</span>`;
+          } else {
+            statusBadge = `<span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">Completed</span>`;
+          }
+
+          let studioActions = '';
+          if (isStudioMode) {
+            if (ord.status === 'pending') {
+              studioActions = `
+                <button onclick="updateOrderStatus('${ord.id}', 'in_progress')" class="w-full mt-3 py-2.5 px-4 rounded-xl bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-500 hover:to-amber-500 text-white text-xs font-bold shadow-lg transition-all">
+                  Confirm Order (Move to In Progress)
+                </button>`;
+            } else if (ord.status === 'in_progress') {
+              studioActions = `
+                <button onclick="updateOrderStatus('${ord.id}', 'completed')" class="w-full mt-3 py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:brightness-110 text-slate-950 text-xs font-extrabold shadow-lg transition-all">
+                  Complete This Order
+                </button>`;
+            }
+          }
+
+          return `
+            <div class="fantasy-card rounded-2xl p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-purple-500/20">
+                  <div>
+                    <span class="text-xs font-mono text-amber-400 font-bold">${ord.id}</span>
+                    <span class="text-xs text-purple-400 ml-2">• ${ord.createdAt}</span>
+                  </div>
+                  ${statusBadge}
+                </div>
+
+                <h3 class="font-fantasy text-lg font-bold text-white mt-3">${ord.serviceTitle}</h3>
+                <div class="mt-2 space-y-1 text-xs text-purple-200/85">
+                  <p><span class="text-purple-400 font-semibold">Client:</span> ${ord.clientName} (${ord.clientContact})</p>
+                  <p><span class="text-purple-400 font-semibold">Payment:</span> ${ord.paymentMethod}</p>
+                  <p class="pt-1 text-purple-100/90 italic">"${ord.notes}"</p>
+                </div>
+              </div>
+              ${studioActions}
+            </div>
+          `;
+        })
+        .join('');
+    };
+
+    function getSocialSvg(id) {
+      const icons = {
+        x: `<svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`,
+        instagram: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>`,
+        threads: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"/></svg>`,
+        facebook: `<svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>`,
+        email: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>`,
+        whatsapp: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21l1.65-3.8a9 9 0 113.4 2.9L3 21"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 10a.5.5 0 001 0V9a.5.5 0 00-1 0v1a5 5 0 005 5h1a.5.5 0 000-1h-1a.5.5 0 000 1"/></svg>`
+      };
+      return icons[id] || icons.email;
+    }
+
+    function renderContacts() {
+      const grid = document.getElementById('contact-grid');
+      grid.innerHTML = appState.contacts
+        .map(
+          (c) => `
+          <div class="fantasy-card rounded-2xl p-5 flex items-center justify-between gap-4 group">
+            <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 flex-1 min-w-0">
+              <div class="w-12 h-12 rounded-2xl bg-purple-900/70 border border-purple-400/30 flex items-center justify-center text-amber-400 group-hover:scale-110 group-hover:border-amber-400 transition-all shrink-0">
+                ${getSocialSvg(c.id)}
+              </div>
+              <div class="min-w-0">
+                <span class="text-xs uppercase tracking-wider text-purple-400 font-bold block">${c.platform}</span>
+                <span class="text-sm sm:text-base font-semibold text-white truncate block group-hover:text-amber-300 transition-colors">${c.handle}</span>
+              </div>
+            </a>
+            <button
+              type="button"
+              onclick="copyText('${c.handle}', '${c.platform} handle copied!')"
+              title="Copy ${c.platform}"
+              class="p-2 rounded-xl bg-purple-950/80 hover:bg-purple-800 border border-purple-500/30 text-purple-200 text-xs shrink-0"
+            >
+              Copy
+            </button>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function renderAll() {
+      renderProfileAndAbout();
+      renderPortfolio();
+      renderServices();
+      renderOrders();
+      renderContacts();
+    }
+
+    // =========================================================================
+    // INTERACTIVE MODAL HANDLERS & WORKFLOWS
+    // =========================================================================
+    window.openServiceDetail = function (serviceId) {
+      const svc = appState.services.find((s) => s.id === serviceId);
+      if (!svc) return;
+      activeServiceId = serviceId;
+
+      document.getElementById('sd-category-badge').textContent = svc.category;
+      document.getElementById('sd-title').textContent = svc.title;
+      document.getElementById('sd-price').textContent = svc.price;
+      document.getElementById('sd-turnaround').textContent = svc.turnaround;
+      document.getElementById('sd-description').textContent = svc.description;
+      document.getElementById('sd-fiverr-link').href = svc.fiverrUrl || 'https://www.fiverr.com/';
+
+      // Reset order flow panels
+      document.getElementById('sd-order-cta-box').classList.remove('hidden');
+      document.getElementById('sd-payment-choices').classList.add('hidden');
+      document.getElementById('sd-paypal-panel').classList.add('hidden');
+
+      const samples = svc.samples && svc.samples.length > 0 ? svc.samples : ['https://placehold.co/800x600/240e47/e9d5ff?text=Sample+Artwork'];
+      setActiveServiceSample(0, samples);
+
+      const thumbs = document.getElementById('sd-thumbnails');
+      thumbs.innerHTML = samples
+        .map(
+          (src, idx) => `
+          <button type="button" onclick="selectServiceSampleIdx(${idx})" class="aspect-square rounded-xl overflow-hidden border-2 border-purple-500/30 hover:border-amber-400 focus:border-amber-400 transition-all">
+            <img src="${src}" class="w-full h-full object-cover" alt="Sample ${idx + 1}" />
+          </button>
+        `
+        )
+        .join('');
+
+      openModal('service-detail-modal');
+    };
+
+    window.selectServiceSampleIdx = function (idx) {
+      const svc = appState.services.find((s) => s.id === activeServiceId);
+      if (!svc) return;
+      setActiveServiceSample(idx, svc.samples);
+    };
+
+    function setActiveServiceSample(idx, samples) {
+      document.getElementById('sd-main-sample').src = samples[idx];
+      document.getElementById('sd-sample-counter').textContent = `Sample ${idx + 1} / ${samples.length}`;
+    }
+
+    window.revealOrderChoices = function () {
+      document.getElementById('sd-order-cta-box').classList.add('hidden');
+      document.getElementById('sd-payment-choices').classList.remove('hidden');
+    };
+
+    window.showPayPalPanel = function () {
+      document.getElementById('sd-paypal-panel').classList.remove('hidden');
+    };
+
+    window.submitPayPalOrder = function (e) {
+      e.preventDefault();
+      const svc = appState.services.find((s) => s.id === activeServiceId);
+      if (!svc) return;
+
+      const newOrder = {
+        id: `ORD-${Math.floor(1000 + Math.random() * 9000)}`,
+        serviceTitle: svc.title,
+        clientName: document.getElementById('order-client-name').value.trim(),
+        clientContact: document.getElementById('order-client-contact').value.trim(),
+        paymentMethod: 'PayPal (Maarif Ardi Waoto)',
+        notes: document.getElementById('order-client-notes').value.trim(),
+        status: 'pending',
+        createdAt: new Date().toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' })
+      };
+
+      appState.orders.unshift(newOrder);
+      persistState();
+      closeModal('service-detail-modal');
+      e.target.reset();
+      showToast(`Order ${newOrder.id} submitted! Awaiting confirmation in My Orders.`, 'success');
+      document.getElementById('orders').scrollIntoView({ behavior: 'smooth' });
+    };
+
+    window.updateOrderStatus = function (orderId, nextStatus) {
+      const ord = appState.orders.find((o) => o.id === orderId);
+      if (!ord) return;
+      ord.status = nextStatus;
+      persistState();
+      if (nextStatus === 'in_progress') {
+        showToast(`Order ${orderId} confirmed and now In Progress!`, 'success');
+      } else if (nextStatus === 'completed') {
+        showToast(`Order ${orderId} marked as Completed!`, 'success');
+      }
+    };
+
+    // Lightbox Viewer
+    window.openLightbox = function (id) {
+      const item = appState.portfolio.find((p) => p.id === id);
+      if (!item) return;
+      document.getElementById('lb-format-badge').textContent = item.format;
+      document.getElementById('lb-title').textContent = item.title;
+      document.getElementById('lb-description').textContent = item.description || '';
+
+      const mediaContainer = document.getElementById('lb-media-container');
+      if (item.format === 'VIDEO') {
+        mediaContainer.innerHTML = `<video src="${item.url}" controls autoplay class="max-h-[62vh] w-auto rounded-xl shadow-2xl"></video>`;
+      } else {
+        mediaContainer.innerHTML = `<img src="${item.url}" alt="${item.title}" class="max-h-[62vh] w-auto object-contain rounded-xl shadow-2xl" />`;
+      }
+      openModal('lightbox-modal');
+    };
+
+    window.closeLightbox = function () {
+      document.getElementById('lb-media-container').innerHTML = '';
+      closeModal('lightbox-modal');
+    };
+
+    // Add Portfolio Item
+    window.openAddPortfolioModal = function () {
+      openModal('add-portfolio-modal');
+    };
+
+    window.savePortfolioItem = function (e) {
+      e.preventDefault();
+      const title = document.getElementById('pf-input-title').value.trim();
+      const format = document.getElementById('pf-input-format').value;
+      const desc = document.getElementById('pf-input-desc').value.trim();
+      const fileInput = document.getElementById('pf-input-file');
+      const urlInput = document.getElementById('pf-input-url').value.trim();
+
+      const finalize = (mediaUrl) => {
+        if (!mediaUrl) {
+          showToast('Please select a file or enter a valid URL.', 'warning');
+          return;
+        }
+        appState.portfolio.unshift({
+          id: `pf-${Date.now()}`,
+          title,
+          format,
+          url: mediaUrl,
+          description: desc
+        });
+        persistState();
+        closeModal('add-portfolio-modal');
+        e.target.reset();
+        showToast('New artwork added to Portfolio!', 'success');
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        const file = fileInput.files[0];
+        if (format === 'VIDEO') {
+          finalize(URL.createObjectURL(file));
+        } else {
+          const reader = new FileReader();
+          reader.onload = (ev) => finalize(ev.target.result);
+          reader.readAsDataURL(file);
+        }
+      } else {
+        finalize(urlInput);
+      }
+    };
+
+    window.deletePortfolioItem = function (id) {
+      appState.portfolio = appState.portfolio.filter((p) => p.id !== id);
+      persistState();
+      showToast('Artwork removed from portfolio.');
+    };
+
+    // Add / Edit Service (Up to 100 Services, Max 10 Samples Each)
+    window.openServiceEditorModal = function (serviceId = null) {
+      if (!serviceId && appState.services.length >= 100) {
+        showToast('Maximum limit of 100 services reached!', 'warning');
+        return;
+      }
+
+      document.getElementById('svc-edit-id').value = serviceId || '';
+      if (serviceId) {
+        const svc = appState.services.find((s) => s.id === serviceId);
+        document.getElementById('svc-editor-heading').textContent = 'Edit Commission Service';
+        document.getElementById('svc-input-title').value = svc.title;
+        document.getElementById('svc-input-category').value = svc.category;
+        document.getElementById('svc-input-price').value = svc.price;
+        document.getElementById('svc-input-turnaround').value = svc.turnaround;
+        document.getElementById('svc-input-fiverr').value = svc.fiverrUrl;
+        document.getElementById('svc-input-desc').value = svc.description;
+        editorSamples = [...(svc.samples || [])];
+      } else {
+        document.getElementById('svc-editor-heading').textContent = 'Add New Commission Service';
+        document.getElementById('svc-input-title').value = '';
+        document.getElementById('svc-input-category').value = 'Anime Illustration';
+        document.getElementById('svc-input-price').value = '$50';
+        document.getElementById('svc-input-turnaround').value = '5–7 Days';
+        document.getElementById('svc-input-fiverr').value = 'https://www.fiverr.com/';
+        document.getElementById('svc-input-desc').value = '';
+        editorSamples = [];
+      }
+
+      renderEditorSamples();
+      openModal('service-editor-modal');
+    };
+
+    function renderEditorSamples() {
+      document.getElementById('svc-sample-limit-badge').textContent = `${editorSamples.length} / 10 Sample Photos`;
+      const container = document.getElementById('svc-editor-samples-preview');
+      container.innerHTML = editorSamples
+        .map(
+          (src, idx) => `
+          <div class="relative aspect-square rounded-xl overflow-hidden border border-purple-400/40 group">
+            <img src="${src}" class="w-full h-full object-cover" />
+            <button type="button" onclick="removeEditorSample(${idx})" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-rose-600 text-white text-xs flex items-center justify-center opacity-90 hover:opacity-100">×</button>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    window.removeEditorSample = function (idx) {
+      editorSamples.splice(idx, 1);
+      renderEditorSamples();
+    };
+
+    window.addServiceSampleUrl = function () {
+      const input = document.getElementById('svc-sample-url-input');
+      const url = input.value.trim();
+      if (!url) return;
+      if (editorSamples.length >= 10) {
+        showToast('Maximum 10 sample photos allowed per service!', 'warning');
+        return;
+      }
+      editorSamples.push(url);
+      input.value = '';
+      renderEditorSamples();
+    };
+
+    window.handleServiceSampleFileUpload = function (e) {
+      const files = Array.from(e.target.files || []);
+      if (editorSamples.length + files.length > 10) {
+        showToast('Maximum 10 sample photos allowed per service!', 'warning');
+      }
+      const allowed = files.slice(0, 10 - editorSamples.length);
+      allowed.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          if (editorSamples.length < 10) {
+            editorSamples.push(ev.target.result);
+            renderEditorSamples();
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+      e.target.value = '';
+    };
+
+    window.saveServiceForm = function (e) {
+      e.preventDefault();
+      const editId = document.getElementById('svc-edit-id').value;
+      const serviceData = {
+        id: editId || `svc-${Date.now()}`,
+        title: document.getElementById('svc-input-title').value.trim(),
+        category: document.getElementById('svc-input-category').value.trim(),
+        price: document.getElementById('svc-input-price').value.trim(),
+        turnaround: document.getElementById('svc-input-turnaround').value.trim(),
+        fiverrUrl: document.getElementById('svc-input-fiverr').value.trim(),
+        description: document.getElementById('svc-input-desc').value.trim(),
+        samples:
+          editorSamples.length > 0
+            ? editorSamples.slice(0, 10)
+            : ['https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=800&q=80']
+      };
+
+      if (editId) {
+        const idx = appState.services.findIndex((s) => s.id === editId);
+        if (idx !== -1) appState.services[idx] = serviceData;
+        showToast('Commission service updated!', 'success');
+      } else {
+        appState.services.push(serviceData);
+        showToast('New commission service published!', 'success');
+      }
+
+      persistState();
+      closeModal('service-editor-modal');
+    };
+
+    window.deleteService = function (id) {
+      appState.services = appState.services.filter((s) => s.id !== id);
+      persistState();
+      showToast('Service deleted.');
+    };
+
+    // Banner & Avatar Editor
+    window.openProfileMediaModal = function (type) {
+      document.getElementById('pm-target-type').value = type;
+      document.getElementById('pm-modal-title').textContent =
+        type === 'banner' ? 'Update Home Banner' : 'Update Profile Picture';
+      document.getElementById('pm-url-input').value = '';
+      document.getElementById('pm-file-input').value = '';
+      openModal('profile-media-modal');
+    };
+
+    window.saveProfileMedia = function (e) {
+      e.preventDefault();
+      const type = document.getElementById('pm-target-type').value;
+      const fileInput = document.getElementById('pm-file-input');
+      const urlInput = document.getElementById('pm-url-input').value.trim();
+
+      const applyUrl = (finalUrl) => {
+        if (!finalUrl) {
+          showToast('Please upload an image or provide a URL.', 'warning');
+          return;
+        }
+        if (type === 'banner') appState.profile.bannerUrl = finalUrl;
+        else appState.profile.avatarUrl = finalUrl;
+        persistState();
+        closeModal('profile-media-modal');
+        showToast('Profile visuals updated!', 'success');
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (ev) => applyUrl(ev.target.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        applyUrl(urlInput);
+      }
+    };
+
+    // About Me Editor
+    window.openEditAboutModal = function () {
+      const p = appState.profile;
+      document.getElementById('edit-tagline-input').value = p.tagline;
+      document.getElementById('edit-bio-input').value = p.bio;
+      document.getElementById('edit-origin-input').value = p.origin;
+      document.getElementById('edit-exp-input').value = p.experience;
+      document.getElementById('edit-skills-input').value = p.skills.join(', ');
+      document.getElementById('edit-tools-input').value = p.tools;
+      openModal('edit-about-modal');
+    };
+
+    window.saveAboutMe = function (e) {
+      e.preventDefault();
+      appState.profile.tagline = document.getElementById('edit-tagline-input').value.trim();
+      appState.profile.bio = document.getElementById('edit-bio-input').value.trim();
+      appState.profile.origin = document.getElementById('edit-origin-input').value.trim();
+      appState.profile.experience = document.getElementById('edit-exp-input').value.trim();
+      appState.profile.skills = document
+        .getElementById('edit-skills-input')
+        .value.split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
+      appState.profile.tools = document.getElementById('edit-tools-input').value.trim();
+
+      persistState();
+      closeModal('edit-about-modal');
+      showToast('About Me section updated!', 'success');
+    };
+
+    // Contacts Editor
+    window.openEditContactsModal = function () {
+      const container = document.getElementById('contacts-edit-fields');
+      container.innerHTML =
+        appState.contacts
+          .map(
+            (c, idx) => `
+          <div class="bg-[#110824] p-3 rounded-xl border border-purple-500/20 space-y-2">
+            <span class="text-xs font-bold text-amber-300 uppercase">${c.platform}</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input type="text" id="contact-handle-${idx}" value="${c.handle}" placeholder="Handle / Display" class="px-3 py-1.5 rounded-lg bg-[#1a0f36] border border-purple-500/30 text-xs text-white" />
+              <input type="text" id="contact-url-${idx}" value="${c.url}" placeholder="Direct Link URL" class="px-3 py-1.5 rounded-lg bg-[#1a0f36] border border-purple-500/30 text-xs text-white" />
+            </div>
+          </div>
+        `
+          )
+          .join('') +
+        `<button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-amber-500 text-white font-bold text-sm mt-2">Save Contact Links</button>`;
+      openModal('edit-contacts-modal');
+    };
+
+    window.saveContacts = function (e) {
+      e.preventDefault();
+      appState.contacts.forEach((c, idx) => {
+        c.handle = document.getElementById(`contact-handle-${idx}`).value.trim();
+        c.url = document.getElementById(`contact-url-${idx}`).value.trim();
+      });
+      persistState();
+      closeModal('edit-contacts-modal');
+      showToast('Contact Person links saved!', 'success');
+    };
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      initCloudSync();
+    });
+  </script>
+</body>
+</html>
